@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover New Zealand's unique native flora - from ancient Kauri trees to delicate alpine flowers. Educational resource for NZ's botanical heritage.">
+    <title>New Zealand Native Plants Database | Flora of Aotearoa</title>
+    
+    <!-- Google Fonts - Mulish family with multiple weights for typography hierarchy -->
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+    
+    <!-- Main stylesheet with responsive design and educational CSS structure -->
+    <link rel="stylesheet" href="stylesheet.css">
+</head>
+<body>
+    <!-- Semantic header with navigation and site branding -->
+    <header class="site-header">
+        <div class="container">
+            <!-- Site branding with NZ cultural reference -->
+            <div class="site-brand">
+                <h1 class="site-title">Flora Aotearoa</h1>
+                <p class="site-tagline">New Zealand's Native Plants</p>
+            </div>
+            
+            <!-- Primary navigation using semantic nav element -->
+            <nav class="primary-nav" role="navigation" aria-label="Main navigation">
+                <ul class="nav-menu">
+                    <li><a href="#plants" class="nav-link">Plants</a></li>
+                    <li><a href="#locations" class="nav-link">Locations</a></li>
+                    <li><a href="#conservation" class="nav-link">Conservation</a></li>
+                    <li><a href="#resources" class="nav-link">Resources</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Search functionality for plant database -->
+            <div class="search-container">
+                <input type="search" class="search-input" placeholder="Search plants..." aria-label="Search native plants database">
+                <button class="search-button" type="submit" aria-label="Submit search">🔍</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main content area using semantic main element -->
+    <main class="main-content">
+        <!-- Hero section with stunning NZ landscape and educational mission -->
+        <section class="hero-section" role="banner">
+            <div class="hero-background"></div>
+            <div class="hero-overlay">
+                <div class="container">
+                    <div class="hero-content">
+                        <h2 class="hero-title">Discover Aotearoa's Botanical Treasures</h2>
+                        <p class="hero-description">
+                            Explore New Zealand's unique native flora - from ancient forests to alpine meadows. 
+                            Learn about our endemic species and their vital role in our ecosystem.
+                        </p>
+                        <a href="#plants" class="hero-cta">Explore Plants</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Plants Section - Main educational content -->
+        <section id="plants" class="plants-section">
+            <div class="container">
+                <header class="section-header">
+                    <h2 class="section-title">Native Plant Categories</h2>
+                    <p class="section-description">
+                        Discover New Zealand's diverse flora organized by habitat and characteristics. 
+                        Each category represents millions of years of evolution in isolation.
+                    </p>
+                </header>
+
+                <!-- Plant categories grid using CSS Grid for responsive layout -->
+                <div class="plants-grid">
+                    <!-- Native Trees Card -->
+                    <article class="plant-card">
+                        <div class="card-image-container">
+                            <img src="https://picsum.photos/400/300?random=2" alt="Ancient Kauri tree in native forest" class="card-image">
+                            <div class="card-badge">Endemic</div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Native Trees</h3>
+                            <p class="card-subtitle">Ancient Giants</p>
+                            <p class="card-description">
+                                Majestic Kauri, Totara, and Rimu trees that have stood for centuries. 
+                                These forest giants are the backbone of New Zealand's native ecosystems.
+                            </p>
+                            <div class="card-stats">
+                                <span class="stat">50+ Species</span>
+                                <span class="stat">Conservation Priority</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Ferns Card -->
+                    <article class="plant-card">
+                        <div class="card-image-container">
+                            <img src="https://picsum.photos/400/300?random=3" alt="Silver fern unfurling in native bush" class="card-image">
+                            <div class="card-badge">National Symbol</div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Ferns</h3>
+                            <p class="card-subtitle">Prehistoric Survivors</p>
+                            <p class="card-description">
+                                Over 200 native fern species including our iconic Silver Fern. 
+                                These ancient plants create the magical understory of our forests.
+                            </p>
+                            <div class="card-stats">
+                                <span class="stat">200+ Species</span>
+                                <span class="stat">Cultural Icon</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Flax Plants Card -->
+                    <article class="plant-card">
+                        <div class="card-image-container">
+                            <img src="https://picsum.photos/400/300?random=4" alt="Harakeke flax plant with traditional weaving" class="card-image">
+                            <div class="card-badge">Cultural</div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Flax Plants</h3>
+                            <p class="card-subtitle">Cultural Treasures</p>
+                            <p class="card-description">
+                                Harakeke and Wharariki flax plants central to Māori culture. 
+                                Essential for traditional weaving and modern conservation efforts.
+                            </p>
+                            <div class="card-stats">
+                                <span class="stat">12 Species</span>
+                                <span class="stat">Māori Heritage</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Flowering Plants Card -->
+                    <article class="plant-card">
+                        <div class="card-image-container">
+                            <img src="https://picsum.photos/400/300?random=5" alt="Golden Kowhai flowers in spring bloom" class="card-image">
+                            <div class="card-badge">Seasonal</div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Flowering Plants</h3>
+                            <p class="card-subtitle">Nature's Color Palette</p>
+                            <p class="card-description">
+                                Spectacular Kowhai, Pohutukawa, and Manuka create seasonal displays. 
+                                Critical food sources for native birds and insects.
+                            </p>
+                            <div class="card-stats">
+                                <span class="stat">300+ Species</span>
+                                <span class="stat">Pollinator Support</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Alpine Plants Card -->
+                    <article class="plant-card">
+                        <div class="card-image-container">
+                            <img src="https://picsum.photos/400/300?random=6" alt="Mount Cook lily blooming in alpine meadow" class="card-image">
+                            <div class="card-badge">High Altitude</div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Alpine Plants</h3>
+                            <p class="card-subtitle">Mountain Specialists</p>
+                            <p class="card-description">
+                                Hardy species like Mount Cook Lily adapted to harsh mountain conditions. 
+                                Unique cushion plants and alpine daisies thrive above the treeline.
+                            </p>
+                            <div class="card-stats">
+                                <span class="stat">80+ Species</span>
+                                <span class="stat">Climate Adapted</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Coastal Plants Card -->
+                    <article class="plant-card">
+                        <div class="card-image-container">
+                            <img src="https://picsum.photos/400/300?random=7" alt="Pingao grass stabilizing coastal dunes" class="card-image">
+                            <div class="card-badge">Salt Tolerant</div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Coastal Plants</h3>
+                            <p class="card-subtitle">Salt-Tolerant Survivors</p>
+                            <p class="card-description">
+                                Pingao and coastal hebe protect our shorelines from erosion. 
+                                These hardy plants thrive in salt spray and shifting sands.
+                            </p>
+                            <div class="card-stats">
+                                <span class="stat">40+ Species</span>
+                                <span class="stat">Erosion Control</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Wetland Plants Card -->
+                    <article class="plant-card">
+                        <div class="card-image-container">
+                            <img src="https://picsum.photos/400/300?random=8" alt="Raupo cattails in native wetland" class="card-image">
+                            <div class="card-badge">Water Garden</div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Wetland Plants</h3>
+                            <p class="card-subtitle">Natural Water Filters</p>
+                            <p class="card-description">
+                                Raupo and native sedges create vital wetland ecosystems. 
+                                These plants filter water and provide habitat for waterfowl.
+                            </p>
+                            <div class="card-stats">
+                                <span class="stat">60+ Species</span>
+                                <span class="stat">Water Quality</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Mosses & Lichens Card -->
+                    <article class="plant-card">
+                        <div class="card-image-container">
+                            <img src="https://picsum.photos/400/300?random=9" alt="Colorful lichens on native tree bark" class="card-image">
+                            <div class="card-badge">Epiphytic</div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Mosses & Lichens</h3>
+                            <p class="card-subtitle">Forest Carpets</p>
+                            <p class="card-description">
+                                Hundreds of tiny species create the green carpets of our forests. 
+                                Essential for moisture retention and micro-ecosystem health.
+                            </p>
+                            <div class="card-stats">
+                                <span class="stat">500+ Species</span>
+                                <span class="stat">Ecosystem Engineers</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Native Grasses Card -->
+                    <article class="plant-card">
+                        <div class="card-image-container">
+                            <img src="https://picsum.photos/400/300?random=10" alt="Golden tussock grasslands in Canterbury" class="card-image">
+                            <div class="card-badge">Grassland</div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Native Grasses</h3>
+                            <p class="card-subtitle">Grassland Heroes</p>
+                            <p class="card-description">
+                                Red and hard tussock grasses dominate our high country. 
+                                These hardy species prevent soil erosion and support unique wildlife.
+                            </p>
+                            <div class="card-stats">
+                                <span class="stat">35+ Species</span>
+                                <span class="stat">Soil Protection</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Climbing Plants Card -->
+                    <article class="plant-card">
+                        <div class="card-image-container">
+                            <img src="https://picsum.photos/400/300?random=11" alt="Supplejack vine climbing through forest canopy" class="card-image">
+                            <div class="card-badge">Canopy</div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Climbing Plants</h3>
+                            <p class="card-subtitle">Forest Climbers</p>
+                            <p class="card-description">
+                                Supplejack and native jasmine reach for the forest canopy. 
+                                These climbers add vertical dimension to our forest ecosystems.
+                            </p>
+                            <div class="card-stats">
+                                <span class="stat">25+ Species</span>
+                                <span class="stat">Vertical Habitat</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Aquatic Plants Card -->
+                    <article class="plant-card">
+                        <div class="card-image-container">
+                            <img src="https://picsum.photos/400/300?random=12" alt="Native water plants in pristine lake" class="card-image">
+                            <div class="card-badge">Aquatic</div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Aquatic Plants</h3>
+                            <p class="card-subtitle">Underwater Gardens</p>
+                            <p class="card-description">
+                                Native water milfoil and pondweeds create underwater forests. 
+                                Essential for fish habitat and water quality in our lakes and rivers.
+                            </p>
+                            <div class="card-stats">
+                                <span class="stat">30+ Species</span>
+                                <span class="stat">Fish Habitat</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Endangered Species Card -->
+                    <article class="plant-card endangered">
+                        <div class="card-image-container">
+                            <img src="https://picsum.photos/400/300?random=13" alt="Rare native plant in conservation program" class="card-image">
+                            <div class="card-badge urgent">Critically Endangered</div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Endangered Species</h3>
+                            <p class="card-subtitle">Conservation Priority</p>
+                            <p class="card-description">
+                                Rare and threatened native plants requiring urgent conservation action. 
+                                Many species survive only in protected sanctuaries and restoration sites.
+                            </p>
+                            <div class="card-stats">
+                                <span class="stat">150+ At Risk</span>
+                                <span class="stat">Active Recovery</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Locations Section - Ecosystem Highlights -->
+        <section id="locations" class="locations-section">
+            <div class="container">
+                <header class="section-header">
+                    <h2 class="section-title">Iconic Ecosystems</h2>
+                    <p class="section-description">
+                        Explore New Zealand's diverse habitats where these remarkable plants thrive. 
+                        Each location offers unique conditions that have shaped our flora over millions of years.
+                    </p>
+                </header>
+
+                <div class="locations-grid">
+                    <!-- Fiordland Location -->
+                    <article class="location-card">
+                        <div class="location-image-container">
+                            <img src="https://picsum.photos/350/250?random=14" alt="Ancient temperate rainforest in Fiordland" class="location-image">
+                        </div>
+                        <div class="location-content">
+                            <h3 class="location-title">Fiordland</h3>
+                            <p class="location-type">Temperate Rainforest</p>
+                            <p class="location-description">
+                                Ancient rainforest ecosystems with towering Rimu and Beech trees. 
+                                Over 1,500 native plant species thrive in this pristine wilderness.
+                            </p>
+                            <ul class="location-highlights">
+                                <li>Southern Rata flowering</li>
+                                <li>Prehistoric fern gardens</li>
+                                <li>Unique alpine cushion plants</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <!-- Rotorua Location -->
+                    <article class="location-card">
+                        <div class="location-image-container">
+                            <img src="https://picsum.photos/350/250?random=15" alt="Geothermal plants around Rotorua hot springs" class="location-image">
+                        </div>
+                        <div class="location-content">
+                            <h3 class="location-title">Rotorua</h3>
+                            <p class="location-type">Geothermal Wonderland</p>
+                            <p class="location-description">
+                                Unique flora adapted to geothermal activity and volcanic soils. 
+                                Specialized plants thrive in hot springs and mineral-rich environments.
+                            </p>
+                            <ul class="location-highlights">
+                                <li>Thermal-tolerant mosses</li>
+                                <li>Volcanic soil specialists</li>
+                                <li>Ancient Pōhutukawa groves</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <!-- Stewart Island Location -->
+                    <article class="location-card">
+                        <div class="location-image-container">
+                            <img src="https://picsum.photos/350/250?random=16" alt="Pristine native forest on Stewart Island" class="location-image">
+                        </div>
+                        <div class="location-content">
+                            <h3 class="location-title">Stewart Island</h3>
+                            <p class="location-type">Pristine Wilderness</p>
+                            <p class="location-description">
+                                85% native forest coverage with intact ecosystems rarely found elsewhere. 
+                                Home to rare orchids and undisturbed plant communities.
+                            </p>
+                            <ul class="location-highlights">
+                                <li>Rare native orchids</li>
+                                <li>Intact forest ecosystems</li>
+                                <li>Coastal forest transitions</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <!-- Canterbury Plains Location -->
+                    <article class="location-card">
+                        <div class="location-image-container">
+                            <img src="https://picsum.photos/350/250?random=17" alt="Native tussock grasslands in Canterbury" class="location-image">
+                        </div>
+                        <div class="location-content">
+                            <h3 class="location-title">Canterbury Plains</h3>
+                            <p class="location-type">Alpine Grasslands</p>
+                            <p class="location-description">
+                                Expansive tussock grasslands and braided river ecosystems. 
+                                Specialized plants adapted to extreme weather and variable water levels.
+                            </p>
+                            <ul class="location-highlights">
+                                <li>Golden tussock grasslands</li>
+                                <li>Braided river plants</li>
+                                <li>High country herbs</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <!-- Abel Tasman Location -->
+                    <article class="location-card">
+                        <div class="location-image-container">
+                            <img src="https://picsum.photos/350/250?random=18" alt="Coastal forest meeting golden beaches in Abel Tasman" class="location-image">
+                        </div>
+                        <div class="location-content">
+                            <h3 class="location-title">Abel Tasman</h3>
+                            <p class="location-type">Coastal Paradise</p>
+                            <p class="location-description">
+                                Coastal forests meeting golden beaches with unique salt-tolerant species. 
+                                Regenerating native bush and pristine estuarine plant communities.
+                            </p>
+                            <ul class="location-highlights">
+                                <li>Coastal forest regeneration</li>
+                                <li>Estuarine plant communities</li>
+                                <li>Sand dune stabilizers</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <!-- Tongariro Location -->
+                    <article class="location-card">
+                        <div class="location-image-container">
+                            <img src="https://picsum.photos/350/250?random=19" alt="Alpine vegetation around Tongariro volcanic peaks" class="location-image">
+                        </div>
+                        <div class="location-content">
+                            <h3 class="location-title">Tongariro</h3>
+                            <p class="location-type">Volcanic Highlands</p>
+                            <p class="location-description">
+                                Alpine and subalpine vegetation adapted to volcanic activity. 
+                                Dramatic elevation gradients create diverse plant communities.
+                            </p>
+                            <ul class="location-highlights">
+                                <li>Alpine cushion plants</li>
+                                <li>Volcanic soil pioneers</li>
+                                <li>Altitudinal plant zones</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conservation Section - Threats and Protection -->
+        <section id="conservation" class="conservation-section">
+            <div class="container">
+                <header class="section-header">
+                    <h2 class="section-title">Conservation Efforts</h2>
+                    <p class="section-description">
+                        Understanding threats to our native flora and the vital work being done to protect 
+                        New Zealand's botanical heritage for future generations.
+                    </p>
+                </header>
+
+                <div class="conservation-content">
+                    <!-- Threats Subsection -->
+                    <div class="conservation-threats">
+                        <h3 class="conservation-subtitle">Major Threats</h3>
+                        <div class="threats-grid">
+                            <div class="threat-item">
+                                <h4 class="threat-title">Invasive Pests</h4>
+                                <p class="threat-description">
+                                    Possums, goats, and deer damage native plants through browsing and bark stripping. 
+                                    These introduced mammals have no natural predators in New Zealand.
+                                </p>
+                            </div>
+                            <div class="threat-item">
+                                <h4 class="threat-title">Habitat Loss</h4>
+                                <p class="threat-description">
+                                    Urban development and agriculture have reduced native plant habitats by over 75%. 
+                                    Fragmentation isolates plant populations and reduces genetic diversity.
+                                </p>
+                            </div>
+                            <div class="threat-item">
+                                <h4 class="threat-title">Climate Change</h4>
+                                <p class="threat-description">
+                                    Changing temperatures and rainfall patterns threaten specialized alpine and coastal species. 
+                                    Rising sea levels endanger coastal plant communities.
+                                </p>
+                            </div>
+                            <div class="threat-item">
+                                <h4 class="threat-title">Invasive Weeds</h4>
+                                <p class="threat-description">
+                                    Aggressive introduced plants like gorse and old man's beard smother native species. 
+                                    Weeds alter soil chemistry and compete for resources.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Protection Efforts -->
+                    <div class="conservation-efforts">
+                        <h3 class="conservation-subtitle">Protection Initiatives</h3>
+                        <div class="efforts-grid">
+                            <div class="effort-item">
+                                <h4 class="effort-title">Pest Control</h4>
+                                <p class="effort-description">
+                                    1080 drops, trapping networks, and predator-proof fencing protect native plants. 
+                                    Community-led pest control initiatives make significant local impacts.
+                                </p>
+                            </div>
+                            <div class="effort-item">
+                                <h4 class="effort-title">Habitat Restoration</h4>
+                                <p class="effort-description">
+                                    Large-scale replanting projects restore degraded ecosystems. 
+                                    Native plant nurseries propagate rare species for restoration work.
+                                </p>
+                            </div>
+                            <div class="effort-item">
+                                <h4 class="effort-title">Seed Banking</h4>
+                                <p class="effort-description">
+                                    Conservation seed banks preserve genetic material from threatened species. 
+                                    Research programs develop propagation techniques for rare plants.
+                                </p>
+                            </div>
+                            <div class="effort-item">
+                                <h4 class="effort-title">Legal Protection</h4>
+                                <p class="effort-description">
+                                    National parks, reserves, and covenant programs protect critical habitats. 
+                                    Threatened Species legislation provides legal framework for conservation.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- How to Help -->
+                    <div class="conservation-action">
+                        <h3 class="conservation-subtitle">How You Can Help</h3>
+                        <div class="action-items">
+                            <div class="action-item">
+                                <h4 class="action-title">🌱 Plant Native</h4>
+                                <p class="action-description">
+                                    Choose native plants for your garden. Support local native plant nurseries 
+                                    and participate in community planting days.
+                                </p>
+                            </div>
+                            <div class="action-item">
+                                <h4 class="action-title">🚫 Control Weeds</h4>
+                                <p class="action-description">
+                                    Remove invasive weeds from your property. Join local weed control groups 
+                                    and report new invasive species sightings.
+                                </p>
+                            </div>
+                            <div class="action-item">
+                                <h4 class="action-title">📚 Educate Others</h4>
+                                <p class="action-description">
+                                    Share knowledge about native plants. Support environmental education 
+                                    programs and conservation organizations.
+                                </p>
+                            </div>
+                            <div class="action-item">
+                                <h4 class="action-title">💚 Volunteer</h4>
+                                <p class="action-description">
+                                    Join conservation groups doing hands-on restoration work. 
+                                    Participate in citizen science projects monitoring plant populations.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Semantic footer with educational resources and links -->
+    <footer id="resources" class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Educational Resources -->
+                <div class="footer-section">
+                    <h3 class="footer-title">Educational Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Plant Identification Guide</a></li>
+                        <li><a href="#" class="footer-link">Botanical Field Trips</a></li>
+                        <li><a href="#" class="footer-link">Conservation Volunteering</a></li>
+                        <li><a href="#" class="footer-link">Native Plant Gardening</a></li>
+                    </ul>
+                </div>
+
+                <!-- Research & Science -->
+                <div class="footer-section">
+                    <h3 class="footer-title">Research & Science</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Botanical Research Papers</a></li>
+                        <li><a href="#" class="footer-link">Plant Distribution Maps</a></li>
+                        <li><a href="#" class="footer-link">Climate Change Studies</a></li>
+                        <li><a href="#" class="footer-link">Citizen Science Projects</a></li>
+                    </ul>
+                </div>
+
+                <!-- Conservation Partners -->
+                <div class="footer-section">
+                    <h3 class="footer-title">Conservation Partners</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Department of Conservation</a></li>
+                        <li><a href="#" class="footer-link">Forest & Bird</a></li>
+                        <li><a href="#" class="footer-link">Native Plant Network</a></li>
+                        <li><a href="#" class="footer-link">Local Council Initiatives</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="footer-section">
+                    <h3 class="footer-title">Connect With Us</h3>
+                    <div class="contact-info">
+                        <p class="contact-item">📧 info@floraaotearoa.nz</p>
+                        <p class="contact-item">📍 Wellington, New Zealand</p>
+                        <p class="contact-item">🌿 Protecting native flora since 1987</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom with Copyright -->
+            <div class="footer-bottom">
+                <p class="footer-copyright">
+                    &copy; 2024 Flora Aotearoa. Educational website promoting New Zealand's native plant conservation. 
+                    <a href="#" class="footer-link">Accessibility</a> | <a href="#" class="footer-link">Privacy Policy</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

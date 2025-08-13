@@ -1,0 +1,1249 @@
+/* ==========================================================================
+   NEW ZEALAND PLANTS DATABASE STYLESHEET
+   Educational website showcasing native flora of Aotearoa
+   
+   STRUCTURE:
+   1. CSS Custom Properties (Design System)
+   2. CSS Reset & Base Styles
+   3. Typography System
+   4. Layout Components (Header, Main, Footer)
+   5. Section-Specific Styles
+   6. Interactive Components & Animations  
+   7. Responsive Media Queries
+   
+   EDUCATIONAL NOTE: This CSS demonstrates modern web standards including:
+   - CSS Custom Properties for maintainable design systems
+   - CSS Grid and Flexbox for responsive layouts
+   - Mobile-first responsive design approach
+   - Semantic HTML5 element styling
+   - Accessibility-focused design patterns
+   ========================================================================== */
+
+/* ==========================================================================
+   1. CSS CUSTOM PROPERTIES - Design System Variables
+   ========================================================================== */
+
+:root {
+  /* Color Palette - Inspired by New Zealand's native flora */
+  --primary-gold: #FFBE2F;          /* Kowhai flowers - bright and welcoming */
+  --secondary-orange: #F79621;       /* Pōhutukawa blooms - warm seasonal color */
+  --accent-coral: #E36849;          /* Rata flowers - striking accent color */
+  --light-teal: #8AD0CE;           /* Coastal waters - calm and soothing */
+  --medium-teal: #33B3B2;          /* Jade green - representing precious nature */
+  --dark-teal: #137C78;            /* Forest shadows - deep and grounded */
+  
+  /* Neutral colors for text and backgrounds */
+  --white: #FFFFFF;
+  --light-gray: #F8F9FA;
+  --medium-gray: #6C757D;
+  --dark-gray: #343A40;
+  --charcoal: #212529;
+  
+  /* Status colors for conservation messaging */
+  --success-green: #28A745;
+  --warning-amber: #FFC107;
+  --danger-red: #DC3545;
+  --info-blue: #17A2B8;
+  
+  /* Typography scale - Using modular scale for visual hierarchy */
+  --font-family-primary: 'Mulish', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  /* Font sizes using modular scale (1.250 - major third) */
+  --font-size-small: 0.8rem;       /* 12.8px */
+  --font-size-base: 1rem;          /* 16px */
+  --font-size-medium: 1.125rem;    /* 18px */
+  --font-size-large: 1.25rem;      /* 20px */
+  --font-size-xl: 1.563rem;        /* 25px */
+  --font-size-xxl: 1.953rem;       /* 31.25px */
+  --font-size-huge: 2.441rem;      /* 39px */
+  
+  /* Line heights for optimal readability */
+  --line-height-tight: 1.2;
+  --line-height-base: 1.5;
+  --line-height-loose: 1.6;
+  
+  /* Spacing system - 8px base unit for consistent rhythm */
+  --space-xs: 0.5rem;    /* 8px */
+  --space-sm: 1rem;      /* 16px */
+  --space-md: 1.5rem;    /* 24px */
+  --space-lg: 2rem;      /* 32px */
+  --space-xl: 3rem;      /* 48px */
+  --space-xxl: 4rem;     /* 64px */
+  --space-huge: 6rem;    /* 96px */
+  
+  /* Container widths for responsive design */
+  --container-sm: 540px;
+  --container-md: 720px;
+  --container-lg: 960px;
+  --container-xl: 1140px;
+  --container-fluid: 100%;
+  
+  /* Border radius values for consistent rounded corners */
+  --radius-sm: 0.25rem;   /* 4px */
+  --radius-md: 0.5rem;    /* 8px */
+  --radius-lg: 1rem;      /* 16px */
+  --radius-xl: 1.5rem;    /* 24px */
+  
+  /* Shadow system for depth and elevation */
+  --shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  --shadow-md: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+  --shadow-xl: 0 2.5rem 5rem rgba(0, 0, 0, 0.25);
+  
+  /* Animation properties for smooth transitions */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
+  
+  /* Z-index layers for proper stacking context */
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-fixed: 1030;
+  --z-index-modal-backdrop: 1040;
+  --z-index-modal: 1050;
+  --z-index-popover: 1060;
+  --z-index-tooltip: 1070;
+}
+
+/* ==========================================================================
+   2. CSS RESET & BASE STYLES
+   Modern CSS reset for consistent cross-browser rendering
+   ========================================================================== */
+
+/* Box-sizing reset - ensures padding/border are included in element width */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Remove default margins and set consistent font rendering */
+* {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+}
+
+/* Improve text rendering and prevent horizontal scrolling */
+html {
+  font-family: var(--font-family-primary);
+  font-size: 100%;
+  line-height: var(--line-height-base);
+  color: var(--dark-gray);
+  background-color: var(--white);
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+}
+
+/* Set full height for layout containers */
+html,
+body {
+  height: 100%;
+}
+
+/* Enhanced body styles for optimal readability */
+body {
+  font-weight: var(--font-weight-normal);
+  background-color: var(--light-gray);
+  color: var(--charcoal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Image optimization for performance and responsive behavior */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Form elements should inherit font properties */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* Paragraph spacing for better readability */
+p {
+  margin-bottom: var(--space-sm);
+}
+
+/* List improvements */
+ul, ol {
+  list-style: none;
+}
+
+/* Link styling with focus states for accessibility */
+a {
+  color: var(--dark-teal);
+  text-decoration: underline;
+  text-decoration-thickness: 0.125rem;
+  text-underline-offset: 0.25rem;
+  transition: all var(--transition-base);
+}
+
+a:hover,
+a:focus {
+  color: var(--medium-teal);
+  text-decoration-thickness: 0.1875rem;
+}
+
+/* Focus styles for keyboard navigation accessibility */
+a:focus,
+button:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--primary-gold);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   3. TYPOGRAPHY SYSTEM
+   Consistent typography scale with proper semantic hierarchy
+   ========================================================================== */
+
+/* Heading styles with proper semantic hierarchy */
+h1, .h1 {
+  font-size: var(--font-size-huge);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--charcoal);
+  margin-bottom: var(--space-md);
+}
+
+h2, .h2 {
+  font-size: var(--font-size-xxl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--charcoal);
+  margin-bottom: var(--space-sm);
+}
+
+h3, .h3 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  color: var(--dark-gray);
+  margin-bottom: var(--space-sm);
+}
+
+h4, .h4 {
+  font-size: var(--font-size-large);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-base);
+  color: var(--dark-gray);
+  margin-bottom: var(--space-xs);
+}
+
+h5, .h5 {
+  font-size: var(--font-size-medium);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-base);
+  color: var(--dark-gray);
+  margin-bottom: var(--space-xs);
+}
+
+h6, .h6 {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-base);
+  color: var(--medium-gray);
+  margin-bottom: var(--space-xs);
+}
+
+/* Text utility classes for flexible typography */
+.text-large {
+  font-size: var(--font-size-large);
+  line-height: var(--line-height-loose);
+}
+
+.text-small {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-base);
+}
+
+.text-light {
+  font-weight: var(--font-weight-light);
+}
+
+.text-semibold {
+  font-weight: var(--font-weight-semibold);
+}
+
+.text-bold {
+  font-weight: var(--font-weight-bold);
+}
+
+/* Text color utilities */
+.text-muted {
+  color: var(--medium-gray);
+}
+
+.text-primary {
+  color: var(--dark-teal);
+}
+
+.text-accent {
+  color: var(--accent-coral);
+}
+
+/* ==========================================================================
+   4. LAYOUT COMPONENTS
+   Main layout structure including container, header, main, and footer
+   ========================================================================== */
+
+/* Container component for consistent content width across viewport sizes */
+.container {
+  width: 100%;
+  max-width: var(--container-xl);
+  margin: 0 auto;
+  padding: 0 var(--space-sm);
+}
+
+/* Responsive container adjustments */
+@media (min-width: 576px) {
+  .container {
+    max-width: var(--container-sm);
+    padding: 0 var(--space-md);
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: var(--container-md);
+  }
+}
+
+@media (min-width: 992px) {
+  .container {
+    max-width: var(--container-lg);
+  }
+}
+
+@media (min-width: 1200px) {
+  .container {
+    max-width: var(--container-xl);
+  }
+}
+
+/* ==========================================================================
+   5. HEADER COMPONENT
+   Site header with branding, navigation, and search functionality
+   ========================================================================== */
+
+.site-header {
+  background: linear-gradient(135deg, var(--white) 0%, var(--light-gray) 100%);
+  border-bottom: 1px solid rgba(19, 124, 120, 0.1);
+  padding: var(--space-sm) 0;
+  position: sticky;
+  top: 0;
+  z-index: var(--z-index-sticky);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* Site branding styles */
+.site-brand {
+  flex-shrink: 0;
+}
+
+.site-title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--dark-teal);
+  margin: 0;
+  line-height: 1;
+}
+
+.site-tagline {
+  font-size: var(--font-size-small);
+  color: var(--medium-gray);
+  margin: 0;
+  font-weight: var(--font-weight-light);
+}
+
+/* Primary navigation styles */
+.primary-nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  display: inline-block;
+  padding: var(--space-xs) var(--space-sm);
+  color: var(--dark-gray);
+  text-decoration: none;
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-base);
+  position: relative;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+  color: var(--dark-teal);
+  background-color: rgba(19, 124, 120, 0.1);
+  transform: translateY(-1px);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary-gold), var(--secondary-orange));
+  transform: translateX(-50%);
+  transition: width var(--transition-base);
+}
+
+.nav-link:hover::after,
+.nav-link:focus::after {
+  width: calc(100% - var(--space-sm));
+}
+
+/* Search component styles */
+.search-container {
+  display: flex;
+  align-items: center;
+  background-color: var(--white);
+  border: 1px solid rgba(19, 124, 120, 0.2);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: all var(--transition-base);
+  flex-shrink: 0;
+}
+
+.search-container:focus-within {
+  border-color: var(--dark-teal);
+  box-shadow: 0 0 0 3px rgba(19, 124, 120, 0.1);
+}
+
+.search-input {
+  border: none;
+  padding: var(--space-xs) var(--space-sm);
+  background: transparent;
+  outline: none;
+  width: 200px;
+  font-size: var(--font-size-base);
+}
+
+.search-input::placeholder {
+  color: var(--medium-gray);
+}
+
+.search-button {
+  border: none;
+  background: var(--dark-teal);
+  color: var(--white);
+  padding: var(--space-xs) var(--space-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-button:hover,
+.search-button:focus {
+  background-color: var(--medium-teal);
+}
+
+/* ==========================================================================
+   6. HERO SECTION
+   Eye-catching banner with landscape background and call-to-action
+   ========================================================================== */
+
+.hero-section {
+  position: relative;
+  height: 60vh;
+  min-height: 400px;
+  max-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: var(--space-xxl);
+}
+
+/* Hero background with parallax effect */
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 120%;
+  background: url('https://picsum.photos/1200/400?random=1') center/cover no-repeat;
+  background-attachment: fixed;
+  z-index: -2;
+}
+
+/* Overlay for better text readability */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg, 
+    rgba(19, 124, 120, 0.8) 0%, 
+    rgba(51, 179, 178, 0.6) 50%,
+    rgba(138, 208, 206, 0.4) 100%
+  );
+  display: flex;
+  align-items: center;
+  z-index: -1;
+}
+
+/* Hero content styling */
+.hero-content {
+  text-align: center;
+  color: var(--white);
+  max-width: 600px;
+  padding: var(--space-xl);
+}
+
+.hero-title {
+  font-size: var(--font-size-huge);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-md);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  line-height: var(--line-height-tight);
+}
+
+.hero-description {
+  font-size: var(--font-size-large);
+  line-height: var(--line-height-loose);
+  margin-bottom: var(--space-lg);
+  font-weight: var(--font-weight-light);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Call-to-action button styling */
+.hero-cta {
+  display: inline-block;
+  padding: var(--space-sm) var(--space-lg);
+  background: linear-gradient(135deg, var(--primary-gold), var(--secondary-orange));
+  color: var(--white);
+  text-decoration: none;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-medium);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-md);
+  text-shadow: none;
+}
+
+.hero-cta:hover,
+.hero-cta:focus {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  color: var(--white);
+  background: linear-gradient(135deg, var(--secondary-orange), var(--accent-coral));
+}
+
+/* ==========================================================================
+   7. SECTION COMPONENTS
+   Reusable section styling with headers and consistent spacing
+   ========================================================================== */
+
+/* Generic section styling */
+section {
+  padding: var(--space-xxl) 0;
+}
+
+/* Section header component */
+.section-header {
+  text-align: center;
+  margin-bottom: var(--space-xxl);
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-title {
+  font-size: var(--font-size-xxl);
+  font-weight: var(--font-weight-bold);
+  color: var(--dark-teal);
+  margin-bottom: var(--space-sm);
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-gold), var(--secondary-orange));
+  border-radius: var(--radius-sm);
+}
+
+.section-description {
+  font-size: var(--font-size-medium);
+  color: var(--medium-gray);
+  line-height: var(--line-height-loose);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   8. PLANTS SECTION
+   Main content section featuring plant category cards in responsive grid
+   ========================================================================== */
+
+.plants-section {
+  background: var(--white);
+}
+
+/* CSS Grid layout for plant cards - responsive and accessible */
+.plants-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+
+/* Individual plant card styling */
+.plant-card {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid rgba(19, 124, 120, 0.1);
+}
+
+.plant-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(19, 124, 120, 0.2);
+}
+
+/* Card image container with overflow hidden for zoom effect */
+.card-image-container {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.plant-card:hover .card-image {
+  transform: scale(1.05);
+}
+
+/* Badge overlay for plant categories */
+.card-badge {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  background: rgba(19, 124, 120, 0.9);
+  color: var(--white);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  backdrop-filter: blur(4px);
+}
+
+.card-badge.urgent {
+  background: rgba(220, 53, 69, 0.9);
+}
+
+/* Card content area */
+.card-content {
+  padding: var(--space-md);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-title {
+  font-size: var(--font-size-large);
+  font-weight: var(--font-weight-bold);
+  color: var(--dark-teal);
+  margin-bottom: var(--space-xs);
+}
+
+.card-subtitle {
+  font-size: var(--font-size-small);
+  color: var(--medium-teal);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: var(--space-sm);
+}
+
+.card-description {
+  color: var(--dark-gray);
+  line-height: var(--line-height-loose);
+  margin-bottom: var(--space-md);
+  flex: 1;
+}
+
+/* Card statistics display */
+.card-stats {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: auto;
+}
+
+.stat {
+  font-size: var(--font-size-small);
+  background: var(--light-gray);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-md);
+  color: var(--dark-gray);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Special styling for endangered species card */
+.plant-card.endangered {
+  border: 2px solid var(--danger-red);
+}
+
+.plant-card.endangered .card-title {
+  color: var(--danger-red);
+}
+
+/* ==========================================================================
+   9. LOCATIONS SECTION
+   Ecosystem highlights showcasing New Zealand's diverse habitats
+   ========================================================================== */
+
+.locations-section {
+  background: linear-gradient(135deg, var(--light-gray) 0%, var(--white) 100%);
+}
+
+.locations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+
+/* Location card styling with horizontal layout */
+.location-card {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.location-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.location-image-container {
+  height: 180px;
+  overflow: hidden;
+}
+
+.location-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.location-card:hover .location-image {
+  transform: scale(1.03);
+}
+
+.location-content {
+  padding: var(--space-md);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.location-title {
+  font-size: var(--font-size-large);
+  font-weight: var(--font-weight-bold);
+  color: var(--dark-teal);
+  margin-bottom: var(--space-xs);
+}
+
+.location-type {
+  font-size: var(--font-size-small);
+  color: var(--secondary-orange);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: var(--space-sm);
+}
+
+.location-description {
+  color: var(--dark-gray);
+  line-height: var(--line-height-loose);
+  margin-bottom: var(--space-md);
+}
+
+/* Location highlights list */
+.location-highlights {
+  list-style: none;
+  margin-top: auto;
+}
+
+.location-highlights li {
+  position: relative;
+  padding-left: var(--space-md);
+  margin-bottom: var(--space-xs);
+  font-size: var(--font-size-small);
+  color: var(--dark-gray);
+}
+
+.location-highlights li::before {
+  content: '🌿';
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* ==========================================================================
+   10. CONSERVATION SECTION
+   Educational content about threats, protection, and how to help
+   ========================================================================== */
+
+.conservation-section {
+  background: var(--white);
+}
+
+.conservation-content {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.conservation-subtitle {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--dark-teal);
+  margin-bottom: var(--space-lg);
+  text-align: center;
+}
+
+/* Threats grid layout */
+.conservation-threats {
+  margin-bottom: var(--space-xxl);
+}
+
+.threats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-lg);
+}
+
+.threat-item {
+  background: linear-gradient(135deg, #FFF5F5 0%, #FED7D7 100%);
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  border-left: 4px solid var(--danger-red);
+  transition: all var(--transition-base);
+}
+
+.threat-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.threat-title {
+  font-size: var(--font-size-medium);
+  font-weight: var(--font-weight-semibold);
+  color: var(--danger-red);
+  margin-bottom: var(--space-sm);
+}
+
+.threat-description {
+  color: var(--dark-gray);
+  line-height: var(--line-height-loose);
+}
+
+/* Protection efforts grid */
+.conservation-efforts {
+  margin-bottom: var(--space-xxl);
+}
+
+.efforts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-lg);
+}
+
+.effort-item {
+  background: linear-gradient(135deg, #F0FFF4 0%, #C6F6D5 100%);
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  border-left: 4px solid var(--success-green);
+  transition: all var(--transition-base);
+}
+
+.effort-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.effort-title {
+  font-size: var(--font-size-medium);
+  font-weight: var(--font-weight-semibold);
+  color: var(--success-green);
+  margin-bottom: var(--space-sm);
+}
+
+.effort-description {
+  color: var(--dark-gray);
+  line-height: var(--line-height-loose);
+}
+
+/* Action items section */
+.conservation-action {
+  background: linear-gradient(135deg, var(--light-teal), var(--medium-teal));
+  padding: var(--space-xxl);
+  border-radius: var(--radius-xl);
+  color: var(--white);
+}
+
+.conservation-action .conservation-subtitle {
+  color: var(--white);
+}
+
+.action-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-lg);
+}
+
+.action-item {
+  background: rgba(255, 255, 255, 0.15);
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(10px);
+  transition: all var(--transition-base);
+}
+
+.action-item:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+.action-title {
+  font-size: var(--font-size-medium);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-sm);
+  color: var(--white);
+}
+
+.action-description {
+  line-height: var(--line-height-loose);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* ==========================================================================
+   11. FOOTER COMPONENT
+   Site footer with educational resources and contact information
+   ========================================================================== */
+
+.site-footer {
+  background: linear-gradient(135deg, var(--dark-teal) 0%, var(--charcoal) 100%);
+  color: var(--white);
+  padding: var(--space-xxl) 0 var(--space-lg) 0;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl);
+}
+
+.footer-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-title {
+  font-size: var(--font-size-medium);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-md);
+  color: var(--primary-gold);
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: var(--space-xs);
+}
+
+.footer-link {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  font-size: var(--font-size-base);
+  transition: all var(--transition-base);
+}
+
+.footer-link:hover,
+.footer-link:focus {
+  color: var(--light-teal);
+  text-decoration: underline;
+}
+
+/* Contact information styling */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.contact-item {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: var(--font-size-base);
+}
+
+/* Footer bottom section */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: var(--space-lg);
+  text-align: center;
+}
+
+.footer-copyright {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-loose);
+}
+
+.footer-copyright .footer-link {
+  color: var(--light-teal);
+  font-size: inherit;
+}
+
+/* ==========================================================================
+   12. RESPONSIVE MEDIA QUERIES
+   Mobile-first responsive design with thoughtful breakpoints
+   ========================================================================== */
+
+/* Small devices (landscape phones, 576px and up) */
+@media (min-width: 576px) {
+  .hero-title {
+    font-size: 3rem;
+  }
+  
+  .plants-grid {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) {
+  .site-header .container {
+    flex-wrap: nowrap;
+  }
+  
+  .hero-section {
+    height: 70vh;
+  }
+  
+  .hero-title {
+    font-size: 3.5rem;
+  }
+  
+  .plants-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-xl);
+  }
+  
+  .locations-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .location-card {
+    flex-direction: row;
+    height: auto;
+  }
+  
+  .location-image-container {
+    width: 40%;
+    height: auto;
+    min-height: 200px;
+  }
+  
+  .location-content {
+    width: 60%;
+  }
+}
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+  .nav-menu {
+    gap: var(--space-lg);
+  }
+  
+  .hero-section {
+    height: 80vh;
+  }
+  
+  .hero-title {
+    font-size: 4rem;
+  }
+  
+  .plants-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .locations-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .threats-grid,
+  .efforts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .action-items {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Extra large devices (large desktops, 1200px and up) */
+@media (min-width: 1200px) {
+  .plants-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .locations-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .location-card {
+    flex-direction: column;
+  }
+  
+  .location-image-container {
+    width: 100%;
+    height: 180px;
+  }
+  
+  .location-content {
+    width: 100%;
+  }
+  
+  .hero-background {
+    background-attachment: fixed;
+  }
+}
+
+/* Extra extra large devices (1400px and up) */
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1320px;
+  }
+}
+
+/* High resolution displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .hero-background {
+    background-image: url('https://picsum.photos/2400/800?random=1');
+  }
+}
+
+/* Dark mode support for users who prefer it */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --light-gray: #1a1a1a;
+    --white: #2d2d2d;
+    --dark-gray: #e0e0e0;
+    --charcoal: #f5f5f5;
+  }
+}
+
+/* Reduced motion support for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .hero-background {
+    background-attachment: scroll;
+  }
+}
+
+/* Print styles for educational printing */
+@media print {
+  .site-header,
+  .hero-section,
+  .site-footer {
+    display: none;
+  }
+  
+  .plants-grid,
+  .locations-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-sm);
+  }
+  
+  .plant-card,
+  .location-card {
+    break-inside: avoid;
+  }
+  
+  body {
+    color: #000;
+    background: #fff;
+  }
+}
